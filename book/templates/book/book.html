@@ -1,0 +1,169 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c241c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>{{ book.title }}</title>
+  <link rel="stylesheet" href="{% static 'book/book.css' %}">
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <main class="stage">
+    <div class="frame" id="frame">
+      <div class="desk-shadow" aria-hidden="true"></div>
+      <div class="slot" id="slot">
+        <div class="book" id="book">
+          <div class="fore-edge" id="fore-edge" aria-hidden="true"></div>
+          {% for page in book.pages %}
+          <article
+            class="leaf"
+            data-index="{{ forloop.counter0 }}"
+            data-kind="{{ page.kind }}"
+            style="--i: {{ forloop.counter0 }}"
+          >
+            <div class="face front">
+              {% if page.kind == "cover" %}
+              <div class="cover">
+                <div class="cover-frame">
+                  <p class="kicker">{{ page.kicker }}</p>
+                  <h1>{{ page.title }}</h1>
+                  <div class="rule" aria-hidden="true"><span></span></div>
+                  <p class="cover-text">{{ page.text }}</p>
+                  <p class="open-cue">Nyisd ki a borítót</p>
+                </div>
+              </div>
+              {% elif page.kind == "intro" %}
+              <div class="paper intro-page">
+                {% if page.title %}
+                <p class="chapter">{{ page.title }}</p>
+                {% endif %}
+                <div class="intro-body">
+                  {% for paragraph in page.paragraphs %}
+                  <p class="prose intro-prose{% if forloop.first %} intro-lead{% endif %}">{{ paragraph }}</p>
+                  {% endfor %}
+                </div>
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% elif page.kind == "chapter" %}
+              <div class="paper chapter-opener{% if page.image_url or page.video_url %} has-media{% endif %}">
+                <p class="chapter">{{ page.title }}</p>
+                {% if page.image_url %}
+                <figure class="page-media">
+                  <img src="{{ page.image_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                </figure>
+                {% elif page.video_url %}
+                <figure class="page-media">
+                  <video src="{{ page.video_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                </figure>
+                {% endif %}
+                {% if page.text %}
+                <p class="prose">{{ page.text }}</p>
+                {% endif %}
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% else %}
+              <div class="paper gallery-page">
+                <p class="chapter chapter-quiet">{{ page.title }}</p>
+                <div class="gallery-stack">
+                  {% if page.image_top_url or page.video_top_url %}
+                  <figure class="page-media gallery-media">
+                    {% if page.image_top_url %}
+                    <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    {% else %}
+                    <video src="{{ page.video_top_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    {% endif %}
+                  </figure>
+                  {% endif %}
+                  {% if page.image_bottom_url or page.video_bottom_url %}
+                  <figure class="page-media gallery-media">
+                    {% if page.image_bottom_url %}
+                    <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    {% else %}
+                    <video src="{{ page.video_bottom_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    {% endif %}
+                  </figure>
+                  {% endif %}
+                </div>
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% endif %}
+            </div>
+            <div class="face back" aria-hidden="true">
+              {% if page.kind == "cover" %}
+              <div class="inside-cover">
+                <p>{{ page.inside_cover_text }}</p>
+              </div>
+              {% elif page.kind == "intro" %}
+              <div class="paper paper-back intro-page">
+                {% if page.title %}
+                <p class="chapter">{{ page.title }}</p>
+                {% endif %}
+                <div class="intro-body">
+                  {% for paragraph in page.paragraphs %}
+                  <p class="prose intro-prose{% if forloop.first %} intro-lead{% endif %}">{{ paragraph }}</p>
+                  {% endfor %}
+                </div>
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% elif page.kind == "chapter" %}
+              <div class="paper paper-back chapter-opener{% if page.image_url or page.video_url %} has-media{% endif %}">
+                <p class="chapter">{{ page.title }}</p>
+                {% if page.image_url %}
+                <figure class="page-media">
+                  <img src="{{ page.image_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                </figure>
+                {% elif page.video_url %}
+                <figure class="page-media">
+                  <video src="{{ page.video_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                </figure>
+                {% endif %}
+                {% if page.text %}
+                <p class="prose">{{ page.text }}</p>
+                {% endif %}
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% else %}
+              <div class="paper paper-back gallery-page">
+                <p class="chapter chapter-quiet">{{ page.title }}</p>
+                <div class="gallery-stack">
+                  {% if page.image_top_url or page.video_top_url %}
+                  <figure class="page-media gallery-media">
+                    {% if page.image_top_url %}
+                    <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    {% else %}
+                    <video src="{{ page.video_top_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    {% endif %}
+                  </figure>
+                  {% endif %}
+                  {% if page.image_bottom_url or page.video_bottom_url %}
+                  <figure class="page-media gallery-media">
+                    {% if page.image_bottom_url %}
+                    <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    {% else %}
+                    <video src="{{ page.video_bottom_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    {% endif %}
+                  </figure>
+                  {% endif %}
+                </div>
+                <p class="folio">{{ forloop.counter }}</p>
+              </div>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="prev">Előző oldal</button>
+      <p id="status" aria-live="polite">Borító</p>
+      <button type="button" id="next">Nyisd ki a könyvet</button>
+    </div>
+  </main>
+  <script src="{% static 'book/book.js' %}"></script>
+</body>
+</html>
