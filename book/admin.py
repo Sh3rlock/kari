@@ -51,10 +51,10 @@ class BookAdmin(admin.ModelAdmin):
 
 @admin.register(Chapter)
 class ChapterAdmin(admin.ModelAdmin):
-    list_display = ("order", "title", "is_published", "gallery_count", "opener_preview")
+    list_display = ("order", "title", "is_published", "gallery_count")
     list_display_links = ("title",)
     list_editable = ("order", "is_published")
-    search_fields = ("title", "opener_text")
+    search_fields = ("title",)
     ordering = ("order", "id")
     inlines = [GalleryPageInline]
     fieldsets = (
@@ -62,13 +62,7 @@ class ChapterAdmin(admin.ModelAdmin):
             "Fejezet",
             {
                 "fields": ("book", "title", "order", "is_published"),
-            },
-        ),
-        (
-            "Fejezetnyitó oldal",
-            {
-                "fields": ("opener_image", "opener_video", "opener_text"),
-                "description": "Az első oldal: felül kép vagy videó, alatta a szöveg.",
+                "description": "A könyvben csak a képes oldalak jelennek meg (lent az inline-ban).",
             },
         ),
     )
@@ -76,16 +70,6 @@ class ChapterAdmin(admin.ModelAdmin):
     @admin.display(description="Képes oldalak")
     def gallery_count(self, obj):
         return obj.gallery_pages.count()
-
-    @admin.display(description="Nyitó kép")
-    def opener_preview(self, obj):
-        if not obj.opener_image:
-            return "—"
-        return format_html(
-            '<img src="{}" style="height:48px;width:72px;object-fit:cover;border-radius:4px;" />',
-            obj.opener_image.url,
-        )
-
 
 @admin.register(GalleryPage)
 class GalleryPageAdmin(admin.ModelAdmin):

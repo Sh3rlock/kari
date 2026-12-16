@@ -62,19 +62,7 @@ def get_book():
     )
 
     for chapter in chapters:
-        opener_video = _file_url(chapter.opener_video)
-        pages.append(
-            {
-                "kind": "chapter",
-                "title": chapter.title,
-                "text": chapter.opener_text,
-                "inside_cover_text": None,
-                **_blank_media(),
-                "image_url": None if opener_video else _file_url(chapter.opener_image),
-                "video_url": opener_video,
-            }
-        )
-
+        # Skip Fejezetnyitó oldal — only Képes oldalak appear in the book.
         for gallery in chapter.gallery_pages.all():
             if not gallery.has_media:
                 continue
