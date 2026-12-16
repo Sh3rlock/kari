@@ -24,6 +24,7 @@ def _blank_media():
 def get_book():
     """A könyv oldalai az adminban szerkesztett tartalomból."""
     book = Book.get_solo()
+    cover_video = _file_url(book.cover_video)
     pages = [
         {
             "kind": "cover",
@@ -32,8 +33,8 @@ def get_book():
             "text": book.cover_text,
             "inside_cover_text": book.inside_cover_text,
             **_blank_media(),
-            "image_url": _file_url(book.cover_image),
-            "video_url": _file_url(book.cover_video),
+            "image_url": None if cover_video else _file_url(book.cover_image),
+            "video_url": cover_video,
         }
     ]
 

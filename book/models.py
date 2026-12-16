@@ -2,14 +2,19 @@ from django.db import models
 
 
 class Book(models.Model):
-    title = models.CharField("Cím", max_length=120, default="Kari")
+    title = models.CharField("Cím", max_length=120, default="Boldog karácsonyt")
     kicker = models.CharField("Alcím a borítón", max_length=120, default="Karácsonyi könyv")
     cover_text = models.TextField(
         "Borító szöveg",
         default="Fejezetek közös fényekről és közös telekről.",
     )
     cover_image = models.ImageField("Borító kép", upload_to="cover/", blank=True)
-    cover_video = models.FileField("Borító videó", upload_to="cover/", blank=True)
+    cover_video = models.FileField(
+        "Borító videó",
+        upload_to="cover/",
+        blank=True,
+        help_text="Ha van videó, az élvez elsőbbséget a borító kép helyett. H.264 MP4 ajánlott (böngészőben biztosan lejátszható).",
+    )
     inside_cover_text = models.CharField(
         "Belső borító szöveg",
         max_length=200,

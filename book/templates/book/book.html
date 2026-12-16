@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0c241c">
+  <meta name="theme-color" content="#4a0f1c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>{{ book.title }}</title>
   <link rel="stylesheet" href="{% static 'book/book.css' %}">
@@ -26,13 +26,23 @@
           >
             <div class="face front">
               {% if page.kind == "cover" %}
-              <div class="cover">
-                <div class="cover-frame">
-                  <p class="kicker">{{ page.kicker }}</p>
-                  <h1>{{ page.title }}</h1>
-                  <div class="rule" aria-hidden="true"><span></span></div>
-                  <p class="cover-text">{{ page.text }}</p>
-                  <p class="open-cue">Nyisd ki a borítót</p>
+              <div class="cover{% if page.image_url or page.video_url %} has-media{% endif %}">
+                {% if page.video_url %}
+                <video class="cover-bg" src="{{ page.video_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
+                {% elif page.image_url %}
+                <img class="cover-bg" src="{{ page.image_url }}" alt="" draggable="false">
+                {% endif %}
+                <div class="cover-content">
+                  <div class="cover-text-panel">
+                    {% if page.image_url %}
+                    <img class="cover-panel-blur" src="{{ page.image_url }}" alt="" aria-hidden="true" draggable="false">
+                    {% endif %}
+                    <div class="cover-text-inner">
+                      <p class="kicker">{{ page.kicker }}</p>
+                      <h1>{{ page.title }}</h1>
+                      <p class="cover-text">{{ page.text }}</p>
+                    </div>
+                  </div>
                 </div>
               </div>
               {% elif page.kind == "intro" %}
@@ -56,7 +66,7 @@
                 </figure>
                 {% elif page.video_url %}
                 <figure class="page-media">
-                  <video src="{{ page.video_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                  <video src="{{ page.video_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                 </figure>
                 {% endif %}
                 {% if page.text %}
@@ -73,7 +83,7 @@
                     {% if page.image_top_url %}
                     <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
                     {% else %}
-                    <video src="{{ page.video_top_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    <video src="{{ page.video_top_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                     {% endif %}
                   </figure>
                   {% endif %}
@@ -82,7 +92,7 @@
                     {% if page.image_bottom_url %}
                     <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
                     {% else %}
-                    <video src="{{ page.video_bottom_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    <video src="{{ page.video_bottom_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                     {% endif %}
                   </figure>
                   {% endif %}
@@ -117,7 +127,7 @@
                 </figure>
                 {% elif page.video_url %}
                 <figure class="page-media">
-                  <video src="{{ page.video_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                  <video src="{{ page.video_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                 </figure>
                 {% endif %}
                 {% if page.text %}
@@ -134,7 +144,7 @@
                     {% if page.image_top_url %}
                     <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
                     {% else %}
-                    <video src="{{ page.video_top_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    <video src="{{ page.video_top_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                     {% endif %}
                   </figure>
                   {% endif %}
@@ -143,7 +153,7 @@
                     {% if page.image_bottom_url %}
                     <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
                     {% else %}
-                    <video src="{{ page.video_bottom_url }}" playsinline muted loop autoplay preload="metadata"></video>
+                    <video src="{{ page.video_bottom_url }}" playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
                     {% endif %}
                   </figure>
                   {% endif %}

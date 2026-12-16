@@ -31,6 +31,29 @@
     prevButton.textContent = current === 1 ? "Zárd be a könyvet" : "Előző oldal";
     nextButton.textContent = current === 0 ? "Nyisd ki a könyvet" : "Következő oldal";
     writeStatus();
+    syncMedia();
+  }
+
+  function syncMedia() {
+    book.querySelectorAll("video").forEach(function (video) {
+      const leaf = video.closest(".leaf");
+      const face = video.closest(".face");
+      const active =
+        leaf &&
+        leaf.classList.contains("is-current") &&
+        face &&
+        face.classList.contains("front");
+      if (active) {
+        video.muted = true;
+        video.setAttribute("playsinline", "");
+        var playPromise = video.play();
+        if (playPromise && playPromise.catch) {
+          playPromise.catch(function () {});
+        }
+      } else {
+        video.pause();
+      }
+    });
   }
 
   function writeStatus() {
