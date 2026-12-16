@@ -1,6 +1,6 @@
 [variables]
 NIXPACKS_PYTHON_VERSION = "3.13"
 
+# "..." keeps the provider defaults (Python); ffmpeg is needed for video optimize.
 [phases.setup]
-nixPkgs = ["ffmpeg"]
-
+nixPkgs = ["...", "ffmpeg"]
