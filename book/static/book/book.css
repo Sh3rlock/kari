@@ -649,6 +649,8 @@ button:disabled {
   justify-content: center;
   padding-top: clamp(36px, 10%, 64px);
   padding-bottom: clamp(40px, 10%, 56px);
+  min-height: 0;
+  overflow: hidden;
 }
 
 .intro-body {
@@ -657,39 +659,76 @@ button:disabled {
   gap: 1em;
   flex: 1;
   justify-content: center;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .intro-prose {
   margin: 0;
 }
 
-.intro-prose::first-letter {
-  float: none;
-  font-size: inherit;
-  line-height: inherit;
-  padding: 0;
-  color: inherit;
+.intro-page .intro-prose::first-letter {
+  float: none !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-family: inherit !important;
 }
 
-.intro-lead::first-letter {
-  float: left;
-  font-family: Didot, "Bodoni MT", "Hoefler Text", Georgia, serif;
-  font-size: 3.15em;
-  line-height: 0.78;
-  padding: 0.08em 0.08em 0 0;
-  color: var(--pine);
+.intro-page .intro-lead::first-letter {
+  float: left !important;
+  font-family: Didot, "Bodoni MT", "Hoefler Text", Georgia, serif !important;
+  font-size: 3.15em !important;
+  line-height: 0.78 !important;
+  padding: 0.08em 0.08em 0 0 !important;
+  color: var(--pine) !important;
 }
 
 .intro-page .folio {
   position: static;
   margin-top: auto;
   padding-top: 18px;
+  flex-shrink: 0;
 }
 
 @media (max-width: 720px) {
   .intro-page {
-    padding-top: 28px;
-    padding-bottom: 36px;
+    padding-top: 22px;
+    padding-bottom: 24px;
+    justify-content: flex-start;
+  }
+
+  .intro-body {
+    gap: 0.85em;
+    justify-content: flex-start;
+  }
+
+  .intro-page .prose,
+  .intro-page .intro-prose {
+    font-size: clamp(15px, 3.9vw, 17px);
+    line-height: 1.45;
+  }
+
+  .intro-page .intro-prose::first-letter {
+    float: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    padding: 0 !important;
+    color: inherit !important;
+  }
+
+  .intro-page .intro-lead::first-letter {
+    float: left !important;
+    font-size: 2.4em !important;
+    line-height: 0.85 !important;
+    padding: 0.06em 0.08em 0 0 !important;
+    color: var(--pine) !important;
+  }
+
+  .intro-page .folio {
+    padding-top: 12px;
   }
 }
 

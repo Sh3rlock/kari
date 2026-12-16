@@ -1,5 +1,7 @@
 from django.db import models
 
+from book.media_optimize import optimize_instance_media
+
 
 class Book(models.Model):
     title = models.CharField("Cím", max_length=120, default="Boldog karácsonyt")
@@ -47,6 +49,7 @@ class Book(models.Model):
 
     def save(self, *args, **kwargs):
         self.pk = 1
+        optimize_instance_media(self)
         super().save(*args, **kwargs)
 
     @classmethod
@@ -87,6 +90,10 @@ class Chapter(models.Model):
     def __str__(self):
         return self.title
 
+    def save(self, *args, **kwargs):
+        optimize_instance_media(self)
+        super().save(*args, **kwargs)
+
 
 class GalleryPage(models.Model):
     chapter = models.ForeignKey(
@@ -124,6 +131,10 @@ class GalleryPage(models.Model):
 
     def __str__(self):
         return f"{self.chapter.title} · oldal {self.order or self.pk}"
+
+    def save(self, *args, **kwargs):
+        optimize_instance_media(self)
+        super().save(*args, **kwargs)
 
     @property
     def has_media(self):
