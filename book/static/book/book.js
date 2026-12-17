@@ -34,19 +34,31 @@
     syncMedia();
   }
 
+  function concealVideo(video) {
+    video.pause();
+    video.style.opacity = "0";
+    video.style.display = "none";
+  }
+
+  function revealVideo(video) {
+    video.style.opacity = "";
+    video.style.display = "";
+  }
+
   function setLeafVideosHidden(leaf, hidden) {
-    if (!leaf) return;
-    leaf.querySelectorAll("video").forEach(function (video) {
-      video.style.visibility = hidden ? "hidden" : "";
-      if (hidden) video.pause();
+    const scope = leaf || book;
+    scope.querySelectorAll("video").forEach(function (video) {
+      if (hidden) concealVideo(video);
+      else revealVideo(video);
     });
   }
 
   function syncMedia() {
+    const turning = busy || book.classList.contains("is-turning") || book.classList.contains("is-dragging");
     book.querySelectorAll("video").forEach(function (video) {
       const leaf = video.closest(".leaf");
       const face = video.closest(".face");
-      const dragging = leaf && leaf.classList.contains("is-dragging");
+      const dragging = turning || (leaf && leaf.classList.contains("is-dragging"));
       const active =
         leaf &&
         !dragging &&
@@ -54,7 +66,7 @@
         face &&
         face.classList.contains("front");
       if (active) {
-        video.style.visibility = "";
+        revealVideo(video);
         video.muted = true;
         video.setAttribute("playsinline", "");
         var playPromise = video.play();
@@ -62,7 +74,7 @@
           playPromise.catch(function () {});
         }
       } else {
-        video.pause();
+        concealVideo(video);
       }
     });
   }
@@ -110,7 +122,7 @@
       leaf.style.transition = "";
       leaf.style.transform = "";
       leaf.style.removeProperty("--shade");
-      setLeafVideosHidden(leaf, false);
+      book.classList.remove("is-turning");
       busy = false;
       drag = null;
       paint();
@@ -216,10 +228,11 @@
     busy = true;
     prevButton.disabled = true;
     nextButton.disabled = true;
+    book.classList.add("is-turning");
+    setLeafVideosHidden(null, true);
     leaf.style.transition = "none";
     leaf.style.zIndex = "300";
     leaf.style.transform = direction > 0 ? "rotateY(0deg)" : "rotateY(-180deg)";
-    setLeafVideosHidden(leaf, true);
   }
 
   function turn(direction) {

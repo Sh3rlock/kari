@@ -553,11 +553,13 @@ button:disabled {
   pointer-events: none;
 }
 
-/* Videos punch through 3D flips; hide non-facing / flipping videos */
+/* iOS Safari ignores visibility on <video> inside preserve-3d; display:none drops the layer */
 .leaf.is-turned .face.front video,
 .leaf:not(.is-turned) .face.back video,
-.leaf.is-dragging video {
-  visibility: hidden !important;
+.leaf.is-dragging video,
+.book.is-dragging video,
+.book.is-turning video {
+  display: none !important;
 }
 
 .page-media-static {
