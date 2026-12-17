@@ -553,6 +553,17 @@ button:disabled {
   pointer-events: none;
 }
 
+/* Videos punch through 3D flips; hide non-facing / flipping videos */
+.leaf.is-turned .face.front video,
+.leaf:not(.is-turned) .face.back video,
+.leaf.is-dragging video {
+  visibility: hidden !important;
+}
+
+.page-media-static {
+  background: #cfc4b4;
+}
+
 .paper.has-media {
   display: flex;
   flex-direction: column;

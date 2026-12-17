@@ -34,16 +34,27 @@
     syncMedia();
   }
 
+  function setLeafVideosHidden(leaf, hidden) {
+    if (!leaf) return;
+    leaf.querySelectorAll("video").forEach(function (video) {
+      video.style.visibility = hidden ? "hidden" : "";
+      if (hidden) video.pause();
+    });
+  }
+
   function syncMedia() {
     book.querySelectorAll("video").forEach(function (video) {
       const leaf = video.closest(".leaf");
       const face = video.closest(".face");
+      const dragging = leaf && leaf.classList.contains("is-dragging");
       const active =
         leaf &&
+        !dragging &&
         leaf.classList.contains("is-current") &&
         face &&
         face.classList.contains("front");
       if (active) {
+        video.style.visibility = "";
         video.muted = true;
         video.setAttribute("playsinline", "");
         var playPromise = video.play();
@@ -99,6 +110,7 @@
       leaf.style.transition = "";
       leaf.style.transform = "";
       leaf.style.removeProperty("--shade");
+      setLeafVideosHidden(leaf, false);
       busy = false;
       drag = null;
       paint();
@@ -146,12 +158,7 @@
 
     const index = direction > 0 ? current : current - 1;
     const leaf = leaves[index];
-    busy = true;
-    prevButton.disabled = true;
-    nextButton.disabled = true;
-    leaf.style.transition = "none";
-    leaf.style.zIndex = "300";
-    leaf.style.transform = direction > 0 ? "rotateY(0deg)" : "rotateY(-180deg)";
+    beginTurn(leaf, direction);
     leaf.classList.add("is-dragging");
     book.classList.add("is-dragging");
 
@@ -205,16 +212,21 @@
   slot.addEventListener("pointerup", endDrag);
   slot.addEventListener("pointercancel", endDrag);
 
+  function beginTurn(leaf, direction) {
+    busy = true;
+    prevButton.disabled = true;
+    nextButton.disabled = true;
+    leaf.style.transition = "none";
+    leaf.style.zIndex = "300";
+    leaf.style.transform = direction > 0 ? "rotateY(0deg)" : "rotateY(-180deg)";
+    setLeafVideosHidden(leaf, true);
+  }
+
   function turn(direction) {
     if (busy || drag || !canTurn(direction)) return;
     const index = direction > 0 ? current : current - 1;
     const leaf = leaves[index];
-    busy = true;
-    prevButton.disabled = true;
-    nextButton.disabled = true;
-    leaf.style.zIndex = "300";
-    leaf.style.transition = "none";
-    leaf.style.transform = direction > 0 ? "rotateY(0deg)" : "rotateY(-180deg)";
+    beginTurn(leaf, direction);
     const state = {
       direction: direction,
       index: index,

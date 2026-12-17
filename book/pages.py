@@ -33,7 +33,7 @@ def get_book():
             "text": book.cover_text,
             "inside_cover_text": book.inside_cover_text,
             **_blank_media(),
-            "image_url": None if cover_video else _file_url(book.cover_image),
+            "image_url": _file_url(book.cover_image),
             "video_url": cover_video,
         }
     ]
@@ -75,11 +75,9 @@ def get_book():
                     "text": "",
                     "inside_cover_text": None,
                     **_blank_media(),
-                    "image_top_url": None if top_video else _file_url(gallery.image_top),
+                    "image_top_url": _file_url(gallery.image_top),
                     "video_top_url": top_video,
-                    "image_bottom_url": None
-                    if bottom_video
-                    else _file_url(gallery.image_bottom),
+                    "image_bottom_url": _file_url(gallery.image_bottom),
                     "video_bottom_url": bottom_video,
                 }
             )
