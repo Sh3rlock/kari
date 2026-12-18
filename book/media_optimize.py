@@ -10,12 +10,12 @@ from pathlib import Path
 
 from django.core.files.base import ContentFile
 from django.db.models.fields.files import FieldFile
-from PIL import Image, ImageOps
+from PIL import Image, ImageCms, ImageOps
 
 logger = logging.getLogger(__name__)
 
 IMAGE_MAX_SIDE = 1600
-IMAGE_JPEG_QUALITY = 82
+IMAGE_JPEG_QUALITY = 90
 VIDEO_MAX_WIDTH = 1280
 VIDEO_CRF = 28
 
@@ -53,6 +53,35 @@ def _field_changed(instance, field_name: str) -> bool:
     return previous != field.name
 
 
+def _to_srgb(image: Image.Image, *, keep_alpha: bool) -> Image.Image:
+    """Convert wide-gamut photos (e.g. iPhone Display P3) to sRGB for the web."""
+    icc = image.info.get("icc_profile")
+    alpha = None
+    if image.mode in {"RGBA", "LA"} or (
+        image.mode == "P" and "transparency" in image.info
+    ):
+        rgba = image.convert("RGBA")
+        alpha = rgba.getchannel("A")
+        image = rgba.convert("RGB")
+    elif image.mode != "RGB":
+        image = image.convert("RGB")
+
+    if icc:
+        try:
+            src = ImageCms.ImageCmsProfile(BytesIO(icc))
+            dst = ImageCms.createProfile("sRGB")
+            image = ImageCms.profileToProfile(image, src, dst, outputMode="RGB")
+        except Exception:
+            logger.debug("ICC to sRGB failed; keeping converted pixels", exc_info=True)
+
+    if keep_alpha and alpha is not None:
+        if alpha.size != image.size:
+            alpha = alpha.resize(image.size, Image.Resampling.LANCZOS)
+        image = image.convert("RGBA")
+        image.putalpha(alpha)
+    return image
+
+
 def optimize_image_field(instance, field_name: str) -> None:
     if not _field_changed(instance, field_name):
         return
@@ -72,8 +101,9 @@ def optimize_image_field(instance, field_name: str) -> None:
         return
 
     try:
-        image = Image.open(BytesIO(raw))
-        image = ImageOps.exif_transpose(image)
+        opened = Image.open(BytesIO(raw))
+        icc_profile = opened.info.get("icc_profile")
+        image = ImageOps.exif_transpose(opened)
     except Exception:
         logger.exception("Could not open image for %s", field_name)
         return
@@ -86,10 +116,13 @@ def optimize_image_field(instance, field_name: str) -> None:
             (max(1, int(width * scale)), max(1, int(height * scale))),
             Image.Resampling.LANCZOS,
         )
+    if icc_profile and not image.info.get("icc_profile"):
+        image.info["icc_profile"] = icc_profile
 
     has_alpha = image.mode in {"RGBA", "LA"} or (
         image.mode == "P" and "transparency" in image.info
     )
+    image = _to_srgb(image, keep_alpha=has_alpha)
     buffer = BytesIO()
     original_stem = Path(name).stem
 
@@ -108,6 +141,7 @@ def optimize_image_field(instance, field_name: str) -> None:
             quality=IMAGE_JPEG_QUALITY,
             optimize=True,
             progressive=True,
+            subsampling=0,
         )
 
     data = buffer.getvalue()
