@@ -1,0 +1,93 @@
+.kari-media-panel {
+  margin: 0 0 24px;
+}
+
+.kari-media-panel h2 {
+  margin: 0 0 8px;
+}
+
+.kari-media-help {
+  margin: 0 0 16px;
+  color: var(--body-quiet-color, #666);
+}
+
+.kari-media-empty {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed var(--hairline-color, #ccc);
+  border-radius: 6px;
+}
+
+.kari-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kari-media-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hairline-color, #ccc);
+  border-radius: 8px;
+  background: var(--darkened-bg, #f8f8f8);
+}
+
+.kari-media-thumb {
+  display: block;
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  background: #111;
+}
+
+.kari-media-thumb-video {
+  object-fit: contain;
+}
+
+.kari-media-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+
+.kari-media-location {
+  font-weight: 600;
+}
+
+.kari-media-name {
+  overflow: hidden;
+  color: var(--body-quiet-color, #666);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kari-media-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.kari-media-actions form {
+  margin: 0;
+}
+
+.kari-media-delete {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--delete-button-bg, #ba2121);
+  color: #fff;
+  cursor: pointer;
+}
+
+.kari-media-delete:hover {
+  background: var(--delete-button-hover-bg, #a41515);
+}

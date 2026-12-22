@@ -1,0 +1,39 @@
+{% load static %}
+<div class="kari-media-panel">
+  {% if media_heading %}
+  <h2>{{ media_heading }}</h2>
+  {% endif %}
+  {% if media_help %}
+  <p class="kari-media-help">{{ media_help }}</p>
+  {% endif %}
+  {% if media_items %}
+  <ul class="kari-media-grid">
+    {% for item in media_items %}
+    <li class="kari-media-card">
+      {% if item.kind == "image" %}
+      <a href="{{ item.url }}" target="_blank" rel="noopener">
+        <img class="kari-media-thumb" src="{{ item.url }}" alt="{{ item.location }}" loading="lazy" decoding="async">
+      </a>
+      {% else %}
+      <video class="kari-media-thumb kari-media-thumb-video" src="{{ item.url }}" muted playsinline preload="metadata" controls></video>
+      {% endif %}
+      <div class="kari-media-meta">
+        <span class="kari-media-location">{{ item.location }}</span>
+        <span class="kari-media-name" title="{{ item.name }}">{{ item.name }}</span>
+        <div class="kari-media-actions">
+          <a href="{{ item.edit_url }}">Szerkesztés</a>
+          <form method="post" action="{% url 'admin:book_media_delete' %}" onsubmit="return confirm('Biztosan törlöd ezt a fájlt? A könyvből is eltűnik.');">
+            {% csrf_token %}
+            <input type="hidden" name="key" value="{{ item.key }}">
+            <input type="hidden" name="next" value="{{ media_next }}">
+            <button type="submit" class="kari-media-delete">Törlés</button>
+          </form>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="kari-media-empty">Még nincs feltöltött kép vagy videó.</p>
+  {% endif %}
+</div>

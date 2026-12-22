@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'book/admin_media.css' %}">
+{% endblock %}
+
+{% block breadcrumbs %}
+<ol class="breadcrumbs">
+  <li><a href="{% url 'admin:index' %}">Kezdőlap</a></li>
+  <li><a href="{% url 'admin:app_list' app_label='book' %}">Book</a></li>
+  <li aria-current="page">Képek</li>
+</ol>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+  {% include "admin/book/_media_grid.html" %}
+</div>
+{% endblock %}
