@@ -28,14 +28,14 @@
               {% if page.kind == "cover" %}
               <div class="cover{% if page.image_url or page.video_url %} has-media{% endif %}">
                 {% if page.video_url %}
-                <video class="cover-bg" src="{{ page.video_url }}"{% if page.image_url %} poster="{{ page.image_url }}"{% endif %} playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
+                <video class="cover-bg" data-src="{{ page.video_url }}"{% if page.image_url %} data-poster="{{ page.image_url }}"{% endif %} playsinline webkit-playsinline muted loop preload="none"></video>
                 {% elif page.image_url %}
-                <img class="cover-bg" src="{{ page.image_url }}" alt="" draggable="false">
+                <img class="cover-bg" data-src="{{ page.image_url }}" alt="" decoding="async" draggable="false">
                 {% endif %}
                 <div class="cover-content">
                   <div class="cover-text-panel">
                     {% if page.image_url %}
-                    <img class="cover-panel-blur" src="{{ page.image_url }}" alt="" aria-hidden="true" draggable="false">
+                    <img class="cover-panel-blur" data-src="{{ page.image_url }}" alt="" aria-hidden="true" decoding="async" draggable="false">
                     {% endif %}
                     <div class="cover-text-inner">
                       <p class="kicker">{{ page.kicker }}</p>
@@ -62,11 +62,11 @@
                 <p class="chapter">{{ page.title }}</p>
                 {% if page.video_url %}
                 <figure class="page-media">
-                  <video src="{{ page.video_url }}"{% if page.image_url %} poster="{{ page.image_url }}"{% endif %} playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
+                  <video data-src="{{ page.video_url }}"{% if page.image_url %} data-poster="{{ page.image_url }}"{% endif %} playsinline webkit-playsinline muted loop preload="none"></video>
                 </figure>
                 {% elif page.image_url %}
                 <figure class="page-media">
-                  <img src="{{ page.image_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                  <img data-src="{{ page.image_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                 </figure>
                 {% endif %}
                 {% if page.text %}
@@ -80,20 +80,20 @@
                 <div class="gallery-stack">
                   {% if page.video_top_url %}
                   <figure class="page-media gallery-media">
-                    <video src="{{ page.video_top_url }}"{% if page.image_top_url %} poster="{{ page.image_top_url }}"{% endif %} playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
+                    <video data-src="{{ page.video_top_url }}"{% if page.image_top_url %} data-poster="{{ page.image_top_url }}"{% endif %} playsinline webkit-playsinline muted loop preload="none"></video>
                   </figure>
                   {% elif page.image_top_url %}
                   <figure class="page-media gallery-media">
-                    <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    <img data-src="{{ page.image_top_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                   </figure>
                   {% endif %}
                   {% if page.video_bottom_url %}
                   <figure class="page-media gallery-media">
-                    <video src="{{ page.video_bottom_url }}"{% if page.image_bottom_url %} poster="{{ page.image_bottom_url }}"{% endif %} playsinline webkit-playsinline muted loop autoplay preload="auto"></video>
+                    <video data-src="{{ page.video_bottom_url }}"{% if page.image_bottom_url %} data-poster="{{ page.image_bottom_url }}"{% endif %} playsinline webkit-playsinline muted loop preload="none"></video>
                   </figure>
                   {% elif page.image_bottom_url %}
                   <figure class="page-media gallery-media">
-                    <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    <img data-src="{{ page.image_bottom_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                   </figure>
                   {% endif %}
                 </div>
@@ -123,7 +123,7 @@
                 <p class="chapter">{{ page.title }}</p>
                 {% if page.image_url %}
                 <figure class="page-media">
-                  <img src="{{ page.image_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                  <img data-src="{{ page.image_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                 </figure>
                 {% elif page.video_url %}
                 <figure class="page-media page-media-static"></figure>
@@ -139,14 +139,14 @@
                 <div class="gallery-stack">
                   {% if page.image_top_url %}
                   <figure class="page-media gallery-media">
-                    <img src="{{ page.image_top_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    <img data-src="{{ page.image_top_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                   </figure>
                   {% elif page.video_top_url %}
                   <figure class="page-media gallery-media page-media-static"></figure>
                   {% endif %}
                   {% if page.image_bottom_url %}
                   <figure class="page-media gallery-media">
-                    <img src="{{ page.image_bottom_url }}" alt="{{ page.title }}" loading="lazy" draggable="false">
+                    <img data-src="{{ page.image_bottom_url }}" alt="{{ page.title }}" decoding="async" draggable="false">
                   </figure>
                   {% elif page.video_bottom_url %}
                   <figure class="page-media gallery-media page-media-static"></figure>

@@ -553,6 +553,10 @@ button:disabled {
   pointer-events: none;
 }
 
+img[data-src]:not([src]) {
+  opacity: 0;
+}
+
 /* iOS Safari ignores visibility on <video> inside preserve-3d; display:none drops the layer */
 .leaf.is-turned .face.front video,
 .leaf:not(.is-turned) .face.back video,

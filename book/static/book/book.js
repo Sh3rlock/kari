@@ -7,10 +7,59 @@
   const status = document.getElementById("status");
   const foreEdge = document.getElementById("fore-edge");
   const total = leaves.length;
+  const MEDIA_WINDOW = 2;
 
   let current = 0;
   let busy = false;
   let drag = null;
+
+  function leafIsNear(index) {
+    if (Math.abs(index - current) <= MEDIA_WINDOW) return true;
+    if (drag && drag.index === index) return true;
+    return false;
+  }
+
+  function setImageLoaded(img, loaded) {
+    const url = img.getAttribute("data-src");
+    if (!url) return;
+    if (loaded) {
+      if (img.getAttribute("src") !== url) img.setAttribute("src", url);
+    } else if (img.hasAttribute("src")) {
+      img.removeAttribute("src");
+    }
+  }
+
+  function setVideoLoaded(video, loaded) {
+    const url = video.getAttribute("data-src");
+    const poster = video.getAttribute("data-poster");
+    if (loaded) {
+      if (poster && video.getAttribute("poster") !== poster) {
+        video.setAttribute("poster", poster);
+      }
+      if (url && video.getAttribute("src") !== url) {
+        video.setAttribute("src", url);
+      }
+      return;
+    }
+    video.pause();
+    if (video.hasAttribute("src")) {
+      video.removeAttribute("src");
+      video.load();
+    }
+    if (video.hasAttribute("poster")) video.removeAttribute("poster");
+  }
+
+  function syncImages() {
+    leaves.forEach(function (leaf, index) {
+      const near = leafIsNear(index);
+      leaf.querySelectorAll("img[data-src]").forEach(function (img) {
+        setImageLoaded(img, near);
+      });
+      leaf.querySelectorAll("video[data-src]").forEach(function (video) {
+        setVideoLoaded(video, near);
+      });
+    });
+  }
 
   function paint() {
     book.classList.toggle("is-open", current > 0);
@@ -31,6 +80,7 @@
     prevButton.textContent = current === 1 ? "Zárd be a könyvet" : "Előző oldal";
     nextButton.textContent = current === 0 ? "Nyisd ki a könyvet" : "Következő oldal";
     writeStatus();
+    syncImages();
     syncMedia();
   }
 
@@ -170,10 +220,6 @@
 
     const index = direction > 0 ? current : current - 1;
     const leaf = leaves[index];
-    beginTurn(leaf, direction);
-    leaf.classList.add("is-dragging");
-    book.classList.add("is-dragging");
-
     drag = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -186,6 +232,9 @@
       progress: 0,
       moved: false,
     };
+    beginTurn(leaf, direction);
+    leaf.classList.add("is-dragging");
+    book.classList.add("is-dragging");
     slot.setPointerCapture(event.pointerId);
     event.preventDefault();
   });
@@ -229,6 +278,7 @@
     prevButton.disabled = true;
     nextButton.disabled = true;
     book.classList.add("is-turning");
+    syncImages();
     setLeafVideosHidden(null, true);
     leaf.style.transition = "none";
     leaf.style.zIndex = "300";
